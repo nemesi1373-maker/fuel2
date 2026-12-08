@@ -21,13 +21,17 @@ jobs:
       - run: npx cap add android
       - name: Icona app
         run: |
-          IM=$(command -v magick || command -v convert)
-          rm -rf android/app/src/main/res/mipmap-anydpi-v26
-          for s in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
-            d=${s%%:*}; px=${s##*:}
-            $IM icon.png -resize ${px}x${px} android/app/src/main/res/mipmap-$d/ic_launcher.png
-            cp android/app/src/main/res/mipmap-$d/ic_launcher.png android/app/src/main/res/mipmap-$d/ic_launcher_round.png
-          done
+          pip install pillow
+          python3 - <<'PY'
+          from PIL import Image
+          import shutil
+          im = Image.open('icon.png').convert('RGBA')
+          res = 'android/app/src/main/res/'
+          shutil.rmtree(res + 'mipmap-anydpi-v26', ignore_errors=True)
+          for d, px in [('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('xxxhdpi', 192)]:
+              for name in ('ic_launcher.png', 'ic_launcher_round.png'):
+                  im.resize((px, px), Image.LANCZOS).save(res + 'mipmap-' + d + '/' + name)
+          PY
       - run: npx cap sync android
       - run: |
           cd android
