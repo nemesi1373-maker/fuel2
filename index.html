@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>FU€L 2.0 – Consumi e spese carburante</title>
+<meta name="claude:search" content="FU€L 2.0 è un’app mobile per tracciare i rifornimenti di carburante: consumo medio, spesa, prezzo al litro e costo al km, con statistiche e più veicoli. Si inserisce un rifornimento in pochi secondi. Stile da app bancaria o fitness, con tema chiaro e scuro, funziona offline.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#F6F8FB;--card:#fff;--tx:#0F2A44;--mu:#6b7a8c;--ln:#e6ebf2;--sh:0 4px 18px rgba(15,42,68,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1522;--card:#13253a;--tx:#eaf1f8;--mu:#8fa2b7;--ln:#223650;--sh:0 4px 18px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0b1522;--card:#13253a;--tx:#eaf1f8;--mu:#8fa2b7;--ln:#223650;--sh:0 4px 18px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:430px;margin:auto;padding:14px 16px 130px}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.logo{font-weight:900;font-size:24px;letter-spacing:-1px}.logo i{color:#FFC107;font-style:normal}
+.vs{flex:1;min-width:0;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:14px;padding:10px;font:inherit;font-weight:600}
+.ib{border:0;background:var(--card);color:var(--tx);border-radius:14px;width:42px;height:42px;font-size:18px;box-shadow:var(--sh)}
+h1{font-size:24px;font-weight:800;margin-bottom:14px}h2{font-size:17px;font-weight:800;margin:20px 0 10px}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--sh);margin-bottom:12px}
+.hero{background:linear-gradient(135deg,#0F2A44,#0d5566);color:#fff;border-radius:20px;padding:18px;box-shadow:var(--sh)}
+.hero small,.mu,small{color:var(--mu);font-size:12px}.hero small{color:#b9cfe0}
+.big{font-size:40px;font-weight:800;letter-spacing:-1px}.big span{font-size:15px;font-weight:600;opacity:.8}
+.bars{display:flex;align-items:flex-end;gap:8px;height:84px;margin:14px 0}
+.bars div{flex:1;text-align:center;font-size:10px;color:#b9cfe0;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars i{display:block;background:#FFC107;border-radius:6px 6px 2px 2px;margin-bottom:3px}
+.pills{display:flex;gap:10px}.pill{flex:1;background:rgba(255,255,255,.12);border-radius:14px;padding:10px}.pill b{display:block;font-size:18px}
+.tr{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}.g{background:#2ecc7122;color:#1e9e5a}.b{background:#ff5a5f22;color:#e0454a}.hero .g{color:#7df5b0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.grid .card{margin:0;padding:14px}
+.ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:color-mix(in srgb,var(--c) 20%,transparent)}
+.sg{display:inline-block;font-size:11px;font-weight:800;color:var(--c);margin-top:8px}
+.lb{font-size:12px;color:var(--mu)}.val{font-size:24px;font-weight:800;margin:2px 0}.val span{font-size:12px;color:var(--mu);font-weight:600}
+.row{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:8px;box-shadow:var(--sh)}
+.rl{flex:1;min-width:0}.rl b,.rr b{display:block}.rr{text-align:right}.rl small,.rr small{display:block}
+.ac button{border:0;background:none;font-size:17px;padding:4px}
+.fab{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));right:max(16px,calc(50% - 199px));background:#FFC107;color:#0F2A44;border:0;border-radius:99px;height:56px;padding:0 20px;font:800 15px inherit;box-shadow:0 6px 20px rgba(255,193,7,.5);display:flex;align-items:center;gap:6px;font-family:inherit}
+.fab b{font-size:26px;line-height:1}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{max-width:430px;margin:auto;display:flex}nav button{flex:1;border:0;background:none;color:var(--mu);padding:10px 0 8px;font:600 11px inherit;font-family:inherit}nav button span{display:block;font-size:20px}nav .on{color:var(--tx)}nav .on span{filter:none}
+label{display:block;font-size:12px;font-weight:700;color:var(--mu);margin:12px 0 5px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:12px;font:inherit;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-weight:700}.sw input{width:24px;height:24px}
+.btn{width:100%;border:0;border-radius:16px;padding:17px;font:800 17px inherit;font-family:inherit;background:#FFC107;color:#0F2A44;margin-top:16px;box-shadow:0 6px 16px rgba(255,193,7,.4)}
+.bt{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;padding:10px 14px;font:700 14px inherit;font-family:inherit}.dg{background:#e0454a;color:#fff;border-color:#e0454a}
+.pv{display:flex;gap:12px;background:var(--bg);border-radius:14px;padding:12px;margin-top:14px;font-size:13px;color:var(--mu)}.pv div{flex:1}.pv b{display:block;font-size:20px;color:var(--tx)}
+.err{color:#e0454a;font-weight:600;margin-top:10px;font-size:14px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;padding:9px 4px;font:700 13px inherit;font-family:inherit}.seg .on{background:#0F2A44;color:#fff;border-color:#0F2A44}
+.ch{width:100%;height:auto}.ch text{font-size:10px;fill:var(--tx);font-weight:700}.ch .ax{fill:var(--mu);font-weight:500}
+.sm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sm .card{padding:12px;margin:0}.sm b{font-size:18px;display:block}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.top h1{margin:0}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}.mb{background:var(--card);border-radius:20px;padding:20px;max-width:340px;width:100%}.br{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+#ts{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:#0F2A44;color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;display:none;z-index:8}
+textarea{min-height:110px;font:12px monospace}.mt{margin-top:10px}
+</style></head><body>
+<div id="app"></div><div id="ts"></div><div id="md"></div><div id="nv"></div>
+<script>
+const K='fuel_v1',FUELS=['Benzina','Diesel','GPL','Metano','Elettrica'],$=s=>document.querySelector(s);
+const dago=k=>{const d=new Date();d.setDate(d.getDate()-k);return d.toISOString().slice(0,10)};
+const seed=()=>({cur:'v1',v:'home',vehicles:[{id:'v1',name:'Il mio veicolo',brand:'',model:'',year:'',fuel:'Benzina',plate:'',km0:0}],fills:[],set:{unit:'l100',cur:'€',theme:'auto'}});
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S||!S.vehicles||!S.vehicles.length)S=seed();S.v='home';
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let EDIT=null,VED=null,M=6,Q='',PEND;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n=(v,d=1)=>v==null||isNaN(v)?'–':v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fd=d=>d.split('-').reverse().join('/'),money=v=>S.set.cur+' '+n(v,2);
+const kml=()=>S.set.unit==='kml',cv=v=>v==null?'–':n(kml()?100/v:v,1),cu=()=>kml()?'km/L':'L/100km';
+const qty=f=>n(f.l)+(f.fuel==='Elettrica'?' kWh':' L');
+const veh=()=>S.vehicles.find(v=>v.id===S.cur)||S.vehicles[0];
+const vf=()=>S.fills.filter(f=>f.vid===veh().id).sort((a,b)=>b.km-a.km);
+function calc(fl,km0){const s=[...fl].sort((a,b)=>a.km-b.km),r={};let pk=km0,lf=null,a=0,c=0;
+for(const f of s){a+=f.l;c+=f.eur;const o={seg:f.km-pk};if(f.full){const d=f.km-(lf??km0);if(d>0){o.cons=a/d*100;o.ckm=c/d}lf=f.km;a=0;c=0}r[f.id]=o;pk=f.km}return r}
+const tr=t=>t==null?'':`<span class="tr ${t<=0?'g':'b'}">${t<=0?'▼':'▲'} ${n(Math.abs(t),0)}%</span>`;
+const row=(f,act)=>`<div class="row"><div class="rl"><b>${esc(f.station||'Distributore non indicato')}</b><small>${fd(f.date)} · ${n(f.km,0)} km totali${f.full?'':' · parziale'}</small></div><div class="rr"><b>${money(f.eur)}</b><small>${qty(f)} · ${n(f.eur/f.l,3)} ${S.set.cur}/${f.fuel==='Elettrica'?'kWh':'L'}</small></div>${act?`<div class="ac"><button onclick="edit('${f.id}')" aria-label="Modifica">✏️</button><button onclick="del('${f.id}')" aria-label="Elimina">🗑️</button></div>`:''}</div>`;
+const card=(c,ic,sg,lb,val,u,t,k)=>`<div class="card" style="--c:${c};cursor:pointer" onclick="openM('${k}')" role="button"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="ic">${ic}</div>${tr(t)}</div><span class="sg">${sg}</span><div class="lb">${lb}</div><div class="val">${val} <span>${u}</span></div><div class="lb" style="color:var(--c);font-weight:700">📈 Vedi grafico ›</div></div>`;
+
+function home(){const v=veh(),fl=vf(),C=calc(fl,v.km0),c1=dago(30),c2=dago(60);
+const W=fl.filter(f=>f.date>c1),P=fl.filter(f=>f.date<=c1&&f.date>c2);
+const av=a=>{const x=a.map(f=>C[f.id].cons).filter(x=>x!=null);return x.length?x.reduce((p,q)=>p+q)/x.length:null};
+const sum=(a,k)=>a.reduce((p,f)=>p+f[k],0),seg=a=>a.reduce((p,f)=>p+C[f.id].seg,0),pr=a=>sum(a,'l')?sum(a,'eur')/sum(a,'l'):null;
+const t=(a,b)=>a!=null&&b?(a-b)/b*100:null,cm=av(W),cmP=av(P);
+const cs=fl.filter(f=>C[f.id].cons!=null),last=cs[0]?C[cs[0].id].cons:null,prev=cs[1]?C[cs[1].id].cons:null;
+const bars=cs.slice(0,6).reverse(),mx=Math.max(...bars.map(f=>C[f.id].cons),1);
+return`<div class="hd"><div class="logo">FU<i>€</i>L <span style="font-size:13px;color:var(--mu);letter-spacing:0">2.0</span></div><select class="vs" onchange="selV(this.value)">${S.vehicles.map(x=>`<option value="${x.id}" ${x.id===v.id?'selected':''}>${esc(x.name)} - ${x.fuel}</option>`).join('')}<option value="__m">⚙ Gestisci veicoli…</option></select><button class="ib" onclick="go('profile')" aria-label="Impostazioni">⚙️</button></div>
+<div class="hero"><small>Consumo medio · ultimi 30 giorni</small><div style="display:flex;align-items:center;gap:10px"><div class="big">${cv(cm)} <span>${cu()}</span></div>${tr(t(cm,cmP))}</div><small>rispetto ai 30 giorni precedenti</small>
+<div class="bars">${bars.map(f=>`<div><i style="height:${C[f.id].cons/mx*60}px"></i>${fd(f.date).slice(0,5)}</div>`).join('')||'<small>Nessun dato</small>'}</div><small>Consumo degli ultimi 6 rifornimenti con pieno</small>
+<div class="pills" style="margin-top:8px"><div class="pill"><small>Totale speso nel mese</small><b>${money(sum(W,'eur'))}</b></div><div class="pill"><small>Km percorsi</small><b>${n(seg(W),0)} km</b></div></div></div>
+<div class="grid">${card('#FF8A3D','🔥','CM','Consumo Medio',cv(cm),cu(),t(cm,cmP),'cm')}${card('#29B6F6','💧','L/100','Litri per 100 km (ultimo pieno)',cv(last),cu(),t(last,prev),'l100')}${card('#2ECC71','💶','SC','Spese Carburante (30 giorni)',money(sum(W,'eur')),'',P.length?t(sum(W,'eur'),sum(P,'eur')):null,'sc')}${card('#FF6FA5','🏷️','PM','Prezzo Medio',n(pr(W),3),S.set.cur+'/L',t(pr(W),pr(P)),'pm')}</div>
+<h2>Ultimi rifornimenti</h2>${fl.slice(0,5).map(f=>row(f)).join('')||'<p class="mu">Nessun rifornimento: tocca + per aggiungerne uno.</p>'}`}
+
+function chart(t,vals,labs,f,col){if(!vals.length)return'<p class="mu">Servono più dati per questo grafico.</p>';
+const W=320,H=150,L=18,R=18,T=20,B=22,k=vals.length,sh=k<=8;let lo=Math.min(...vals),hi=Math.max(...vals);
+if(t==='bar')lo=0;else{const p=(hi-lo)*.3||hi*.1||1;lo-=p;hi+=p}if(hi===lo)hi=lo+1;
+const X=i=>k===1?W/2:L+i*(W-L-R)/(k-1),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));let s=`<svg viewBox="0 0 ${W} ${H}" class="ch">`;
+if(t==='bar'){const bw=Math.min(34,(W-L-R)/k*.6);vals.forEach((v,i)=>{const x=L+(i+.5)*(W-L-R)/k;s+=`<rect x="${x-bw/2}" y="${Y(v)}" width="${bw}" height="${Math.max(H-B-Y(v),1)}" rx="6" fill="${col}"/>${sh?`<text x="${x}" y="${Y(v)-5}" text-anchor="middle">${f(v)}</text>`:''}<text x="${x}" y="${H-6}" text-anchor="middle" class="ax">${labs[i]}</text>`})}
+else{s+=`<polyline fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" points="${vals.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`;
+vals.forEach((v,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${col}"/>`;if(sh||i===k-1)s+=`<text x="${X(i)}" y="${Y(v)-9}" text-anchor="middle">${f(v)}</text>`;if(sh||i===0||i===k-1)s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" class="ax">${labs[i]}</text>`})}
+return s+'</svg>'}
+
+function stats(){const v=veh(),all=vf(),C=calc(all,v.km0),cut=M?dago(M*30):'0000';
+const fl=all.filter(f=>f.date>=cut).sort((a,b)=>a.km-b.km),cp=fl.filter(f=>C[f.id].cons!=null),raw=cp.map(f=>C[f.id].cons),dv=x=>kml()?100/x:x;
+const lab=a=>a.map(f=>fd(f.date).slice(0,5)),mo={};fl.forEach(f=>{const k=f.date.slice(0,7);mo[k]=(mo[k]||0)+f.eur});const mk=Object.keys(mo).sort();
+const avg=raw.length?raw.reduce((a,b)=>a+b)/raw.length:null,best=raw.length?(kml()?Math.max(...raw.map(dv)):Math.min(...raw)):null,worst=raw.length?(kml()?Math.min(...raw.map(dv)):Math.max(...raw)):null;
+return`<h1>Statistiche</h1><div class="seg">${[[3,'3 mesi'],[6,'6 mesi'],[12,'12 mesi'],[0,'Tutto']].map(([m,l])=>`<button class="${M===m?'on':''}" onclick="M=${m};R()">${l}</button>`).join('')}</div>
+<h2>Riepilogo consumi</h2><div class="sm"><div class="card"><small>Media totale</small><b>${kml()?n(avg,1):cv(avg)}</b><small>${cu()}</small></div><div class="card"><small>Miglior consumo</small><b>${kml()?n(best,1):cv(best)}</b><small>${cu()}</small></div><div class="card"><small>Peggior consumo</small><b>${kml()?n(worst,1):cv(worst)}</b><small>${cu()}</small></div></div>
+<h2>Consumo nel tempo (${cu()})</h2><div class="card">${chart('line',raw.map(dv),lab(cp),x=>n(x,1),'#FF8A3D')}</div>
+<h2>Spesa mensile (${S.set.cur})</h2><div class="card">${chart('bar',mk.map(k=>mo[k]),mk.map(k=>k.slice(5)+'/'+k.slice(2,4)),x=>n(x,0),'#2ECC71')}</div>
+<h2>Prezzo ${S.set.cur}/L nel tempo</h2><div class="card">${chart('line',fl.map(f=>f.eur/f.l),lab(fl),x=>n(x,3),'#FF6FA5')}</div>`}
+
+function listRows(){const q=Q.toLowerCase().trim(),a=vf().filter(f=>!q||(f.station||'').toLowerCase().includes(q)||fd(f.date).includes(q)||f.date.includes(q));return a.map(f=>row(f,1)).join('')||'<p class="mu">Nessun rifornimento trovato.</p>'}
+function list(){const v=veh(),fl=vf(),mx=fl.length?fl[0].km-v.km0:0;
+return`<h1>Rifornimenti</h1><div class="sm" style="margin-bottom:12px"><div class="card"><small>Litri totali</small><b>${n(fl.reduce((a,f)=>a+f.l,0))}</b></div><div class="card"><small>Spesa totale</small><b>${money(fl.reduce((a,f)=>a+f.eur,0))}</b></div><div class="card"><small>Km percorsi</small><b>${n(mx,0)}</b></div></div>
+<input placeholder="Cerca distributore o data (es. Eni, 12/11)" value="${esc(Q)}" oninput="Q=this.value;$('#lst').innerHTML=listRows()" style="margin-bottom:12px"><div id="lst">${listRows()}</div>`}
+
+function form(){const e=EDIT,v=veh(),f=e||{date:dago(0),km:'',l:'',eur:'',fuel:v.fuel,station:'',full:true,note:''};
+const st=[...new Set(['Eni','Q8','IP','Tamoil','Esso','Shell','Api',...S.fills.map(x=>x.station).filter(Boolean)])];
+return`<div class="top"><button class="ib" onclick="go('home')" aria-label="Indietro">←</button><h1>${e?'Modifica rifornimento':'Nuovo rifornimento'}</h1></div><div class="card" oninput="fi(event)">
+<label>Data</label><input id="fd" type="date" value="${f.date}">
+<label>Chilometraggio totale auto (km)</label><input id="fk" type="number" inputmode="decimal" step="any" value="${f.km}" placeholder="es. 52100">
+<div class="two"><div><label id="lq">Litri riforniti</label><input id="fl" type="number" inputmode="decimal" step="any" value="${f.l}"></div><div><label>Importo totale pagato (${S.set.cur})</label><input id="fe" type="number" inputmode="decimal" step="any" value="${f.eur}"></div></div>
+<label>Prezzo (${S.set.cur}/L) · calcolato in automatico</label><input id="fp" type="number" inputmode="decimal" step="any" value="${e?(e.eur/e.l).toFixed(3):''}">
+<label>Tipo carburante</label><select id="ft" onchange="fu()">${FUELS.map(x=>`<option ${x===f.fuel?'selected':''}>${x}</option>`).join('')}</select>
+<label>Distributore (opzionale)</label><input id="fs" list="dl" value="${esc(f.station)}" placeholder="es. Eni"><datalist id="dl">${st.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+<div class="sw"><span>Pieno (se spento, il consumo non viene calcolato)</span><input id="ff" type="checkbox" ${f.full?'checked':''}></div>
+<label>Note (opzionali)</label><textarea id="fn" style="min-height:60px;font:inherit;font-size:16px">${esc(f.note)}</textarea>
+<div class="pv" id="pv"></div><div class="err" id="err"></div><button class="btn" onclick="saveF()">Salva rifornimento</button></div>`}
+function fu(){const el=$('#ft').value==='Elettrica';$('#lq').textContent=el?'kWh ricaricati':'Litri riforniti';pv()}
+function fi(ev){const g=i=>parseFloat($('#'+i).value),id=ev.target.id,l=g('fl'),e=g('fe'),p=g('fp');
+if((id==='fl'||id==='fe')&&l>0&&e>0)$('#fp').value=(e/l).toFixed(3);else if(id==='fl'&&l>0&&p>0&&!(e>0))$('#fe').value=(l*p).toFixed(2);
+if(id==='fp'&&l>0&&p>0)$('#fe').value=(l*p).toFixed(2);pv()}
+function pv(){const g=i=>parseFloat($('#'+i).value),km=g('fk'),l=g('fl'),eur=g('fe');let h='Inserisci km, litri e importo per vedere consumo e costo al km.';
+if(km>0&&l>0&&eur>=0){const o=vf().filter(f=>!EDIT||f.id!==EDIT.id),C=calc(o.concat({id:'t',km,l,eur,full:$('#ff').checked}),veh().km0).t;
+h=C.cons!=null?`<div><small>Consumo</small><b>${cv(C.cons)} ${cu()}</b></div><div><small>Costo al km</small><b>${money(C.ckm)}/km</b></div>`:'Rifornimento parziale o dati insufficienti: consumo non calcolato.'}$('#pv').innerHTML=h}
+function saveF(){const g=i=>$('#'+i).value,km=parseFloat(g('fk')),l=parseFloat(g('fl')),eur=parseFloat(g('fe')),er=m=>$('#err').textContent=m;
+if(!(km>0&&l>0&&eur>=0&&g('fd')))return er('Compila data, chilometri, litri e importo.');
+if(km<=veh().km0)return er(`I km totali devono superare i km iniziali del veicolo (${n(veh().km0,0)}).`);
+const o={id:EDIT?EDIT.id:'f'+Date.now(),vid:veh().id,date:g('fd'),km,l,eur,fuel:g('ft'),station:g('fs').trim(),full:$('#ff').checked,note:g('fn').trim()};
+if(EDIT)S.fills[S.fills.findIndex(f=>f.id===EDIT.id)]=o;else S.fills.push(o);save();toast('Rifornimento salvato ✓');go('home')}
+const edit=id=>{EDIT=S.fills.find(f=>f.id===id);go('form')},openF=()=>{EDIT=null;go('form')};
+const del=id=>ask('Eliminare questo rifornimento?',()=>{S.fills=S.fills.filter(f=>f.id!==id);save();R();toast('Eliminato')});
+
+function vehs(){return`<div class="top"><button class="ib" onclick="go('profile')" aria-label="Indietro">←</button><h1>Veicoli</h1></div>${S.vehicles.map(v=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><div><b style="font-size:18px">${esc(v.name)}</b><br><small>${esc(v.brand)} ${esc(v.model)} · ${v.year||''} · ${v.fuel}${v.plate?' · '+esc(v.plate):''}<br>Km iniziali: ${n(v.km0,0)}</small></div>${v.id===S.cur?'<span class="tr g" style="height:fit-content">Attivo</span>':`<button class="bt" onclick="S.cur='${v.id}';save();R()">Usa</button>`}</div><div class="br" style="justify-content:flex-start"><button class="bt" onclick="vEdit('${v.id}')">Modifica</button><button class="bt" onclick="vDel('${v.id}')">Elimina</button></div></div>`).join('')}<button class="btn" onclick="vEdit()">+ Aggiungi veicolo</button>`}
+function vform(){const v=VED||{name:'',brand:'',model:'',year:new Date().getFullYear(),fuel:'Benzina',plate:'',km0:0},i=(id,l,val,t='text')=>`<label>${l}</label><input id="${id}" type="${t}" value="${esc(val)}">`;
+return`<div class="top"><button class="ib" onclick="go('vehs')" aria-label="Indietro">←</button><h1>${VED?'Modifica veicolo':'Nuovo veicolo'}</h1></div><div class="card">${i('vn','Nome (es. DR 5.0)',v.name)}<div class="two"><div>${i('vb','Marca',v.brand)}</div><div>${i('vm','Modello',v.model)}</div></div><div class="two"><div>${i('vy','Anno',v.year,'number')}</div><div><label>Tipo carburante</label><select id="vf">${FUELS.map(x=>`<option ${x===v.fuel?'selected':''}>${x}</option>`).join('')}</select></div></div>${i('vp','Targa (opzionale)',v.plate)}${i('vk','Km iniziali',v.km0,'number')}<div class="err" id="err"></div><button class="btn" onclick="saveV()">Salva veicolo</button></div>`}
+const vEdit=id=>{VED=id?S.vehicles.find(v=>v.id===id):null;go('vform')};
+function saveV(){const g=i=>$('#'+i).value.trim(),name=g('vn'),km0=parseFloat(g('vk'));if(!name||!(km0>=0))return $('#err').textContent='Inserisci almeno il nome e i km iniziali.';
+const o={id:VED?VED.id:'v'+Date.now(),name,brand:g('vb'),model:g('vm'),year:parseInt(g('vy'))||'',fuel:g('vf'),plate:g('vp'),km0};
+if(VED)S.vehicles[S.vehicles.findIndex(v=>v.id===VED.id)]=o;else{S.vehicles.push(o);S.cur=o.id}save();toast('Veicolo salvato ✓');go('vehs')}
+function vDel(id){if(S.vehicles.length<2)return toast('Serve almeno un veicolo');ask('Eliminare il veicolo e tutti i suoi rifornimenti?',()=>{S.vehicles=S.vehicles.filter(v=>v.id!==id);S.fills=S.fills.filter(f=>f.vid!==id);if(S.cur===id)S.cur=S.vehicles[0].id;save();R()})}
+const selV=x=>{if(x==='__m')return go('vehs');S.cur=x;save();R()};
+
+function profile(){const s=S.set,sg=(k,o)=>`<div class="seg">${o.map(([v,l])=>`<button class="${s[k]===v?'on':''}" onclick="S.set.${k}='${v}';save();R()">${l}</button>`).join('')}</div>`;
+return`<h1>Profilo e impostazioni</h1><div class="card"><label style="margin-top:0">Unità di consumo</label>${sg('unit',[['l100','L/100km'],['kml','km/L']])}<label>Valuta</label>${sg('cur',[['€','€ Euro'],['$','$ Dollaro'],['£','£ Sterlina'],['CHF','CHF']])}<label>Tema</label>${sg('theme',[['auto','Auto'],['light','Chiaro'],['dark','Scuro']])}</div>
+<div class="card"><button class="bt" style="width:100%;margin-bottom:8px" onclick="go('vehs')">🚗 Gestisci veicoli</button><button class="bt" style="width:100%;margin-bottom:8px" onclick="csv()">📄 Esporta dati in CSV</button><button class="bt" style="width:100%;margin-bottom:8px" onclick="bk()">💾 Backup e ripristino</button><button class="bt" style="width:100%" onclick="ask('Azzerare tutti i dati? I dati attuali andranno persi.',()=>{S=seed();save();R()})">↺ Azzera tutti i dati</button><div id="io"></div></div>
+<p class="mu" style="text-align:center">FU€L 2.0 · i dati restano salvati sul tuo dispositivo e l’app funziona offline.</p>`}
+function showIO(t,rest){$('#io').innerHTML=`<textarea id="ta" class="mt">${esc(t)}</textarea><div class="br" style="justify-content:flex-start"><button class="bt" onclick="cp()">Copia</button>${rest||''}</div><small>Copia il testo e incollalo in un file (.csv o .json) per conservarlo.</small>`}
+function csv(){const nm=id=>(S.vehicles.find(v=>v.id===id)||{}).name,q=x=>`"${String(x).replace(/"/g,'""')}"`;
+showIO(['data;veicolo;km;quantita;importo;prezzo;carburante;distributore;pieno;note',...S.fills.map(f=>[f.date,nm(f.vid),f.km,f.l,f.eur,(f.eur/f.l).toFixed(3),f.fuel,f.station,f.full?'si':'no',f.note].map(q).join(';'))].join('\n'))}
+const bk=()=>showIO(JSON.stringify(S),'<button class="bt" onclick="rs()">Ripristina da questo testo</button>');
+function cp(){const t=$('#ta');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){try{document.execCommand('copy')}catch(x){}}toast('Copiato ✓')}
+function rs(){try{const d=JSON.parse($('#ta').value);if(!d.vehicles||!d.fills)throw 0;S=d;S.v='profile';save();R();toast('Backup ripristinato ✓')}catch(e){toast('Testo di backup non valido')}}
+
+let MK='cm';const openM=k=>{MK=k;go('metric')};
+function xy(p,yl,f,col,avg){if(!p.length)return'<p class="mu">Servono più dati per questo grafico.</p>';
+const W=340,H=240,L=48,R=16,T=16,B=48,ts=p.map(q=>new Date(q.d).getTime()),t0=Math.min(...ts),t1=Math.max(...ts);
+let lo=Math.min(...p.map(q=>q.v)),hi=Math.max(...p.map(q=>q.v));const pd=(hi-lo)*.25||hi*.1||1;lo-=pd;hi+=pd;
+const X=t=>t1===t0?(L+W-R)/2:L+(t-t0)/(t1-t0)*(W-L-R),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo)),dl=t=>fd(new Date(t).toISOString().slice(0,10)).slice(0,5);
+let s=`<svg viewBox="0 0 ${W} ${H}" class="ch">`;
+for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4,y=Y(v);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--ln)"/><text x="${L-6}" y="${y+3}" text-anchor="end" class="ax">${f(v)}</text>`}
+s+=`<line x1="${L}" x2="${L}" y1="${T}" y2="${H-B}" stroke="var(--mu)"/><line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--mu)"/>`;
+if(avg!=null&&p.length>1)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(avg)}" y2="${Y(avg)}" stroke="${col}" stroke-dasharray="4 4" opacity=".6"/>`;
+s+=`<polyline fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" points="${p.map((q,i)=>X(ts[i])+','+Y(q.v)).join(' ')}"/>`;
+p.forEach((q,i)=>{s+=`<circle cx="${X(ts[i])}" cy="${Y(q.v)}" r="4.5" fill="${col}"/>`;if(p.length<=8)s+=`<text x="${X(ts[i])}" y="${Y(q.v)-10}" text-anchor="middle">${f(q.v)}</text>`});
+const tk=t1===t0?[t0]:[t0,(t0+t1)/2,t1];tk.forEach(t=>s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${H-B}" y2="${H-B+4}" stroke="var(--mu)"/><text x="${X(t)}" y="${H-B+16}" text-anchor="middle" class="ax">${dl(t)}</text>`);
+s+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" class="ax">Data (asse X)</text><text transform="rotate(-90 11 ${(T+H-B)/2})" x="11" y="${(T+H-B)/2}" text-anchor="middle" class="ax">${yl}</text>`;return s+'</svg>'}
+function metric(){const k=MK,v=veh(),all=vf(),C=calc(all,v.km0),cut=M?dago(M*30):'0000',fl=all.filter(f=>f.date>=cut).sort((a,b)=>a.km-b.km),cf=fl.filter(x=>C[x.id].cons!=null),dv=x=>kml()?100/x:x;
+const T={cm:['CM','Consumo Medio','#FF8A3D'],l100:['L/100','Litri per 100 km','#29B6F6'],sc:['SC','Spese Carburante','#2ECC71'],pm:['PM','Prezzo Medio','#FF6FA5']}[k];let p,yl,f=x=>n(x,1),ex=false;
+if(k==='cm'){let a=0;p=cf.map((x,i)=>{a+=C[x.id].cons;return{d:x.date,v:dv(a/(i+1))}});yl=cu()+' (media progressiva)'}
+else if(k==='l100'){p=cf.map(x=>({d:x.date,v:dv(C[x.id].cons)}));yl=cu()+' per rifornimento'}
+else if(k==='sc'){p=fl.map(x=>({d:x.date,v:x.eur}));yl=S.set.cur+' per rifornimento'}
+else{p=fl.map(x=>({d:x.date,v:x.eur/x.l}));yl=S.set.cur+'/L per rifornimento';f=x=>n(x,3)}
+const vs=p.map(q=>q.v),avg=vs.length?vs.reduce((a,b)=>a+b)/vs.length:null,u=k==='sc'?S.set.cur:k==='pm'?S.set.cur+'/L':cu(),g=x=>k==='pm'?n(x,3):n(x,k==='sc'?2:1);
+return`<div class="top"><button class="ib" onclick="go('home')" aria-label="Indietro">←</button><div><h1 style="margin:0">${T[1]}</h1><small>${T[0]} · ${esc(v.name)}</small></div></div>
+<div class="seg">${[[3,'3 mesi'],[6,'6 mesi'],[12,'12 mesi'],[0,'Tutto']].map(([m,l])=>`<button class="${M===m?'on':''}" onclick="M=${m};R()">${l}</button>`).join('')}</div>
+<h2>Andamento nel tempo</h2><div class="card">${xy(p,yl,f,T[2],k==='cm'?null:avg)}${k==='cm'?'':'<small>La linea tratteggiata è la media del periodo.</small>'}</div>
+<div class="sm"><div class="card"><small>Media</small><b>${g(avg)}</b><small>${u}</small></div><div class="card"><small>Minimo</small><b>${g(vs.length?Math.min(...vs):null)}</b><small>${u}</small></div><div class="card"><small>Massimo</small><b>${g(vs.length?Math.max(...vs):null)}</b><small>${u}</small></div></div>
+<h2>Valori</h2>${[...p].reverse().map(q=>`<div class="row"><div class="rl"><b>${fd(q.d)}</b></div><div class="rr"><b>${g(q.v)} ${u}</b></div></div>`).join('')||'<p class="mu">Nessun dato nel periodo.</p>'}`}
+const V={home,stats,list,profile,form,vehs,vform,metric},NAV=[['home','🏠','Home'],['stats','📊','Statistiche'],['list','⛽','Rifornimenti'],['profile','👤','Profilo']];
+function R(){const th=S.set.theme;th==='auto'?document.documentElement.removeAttribute('data-theme'):document.documentElement.dataset.theme=th;
+$('#app').innerHTML=V[S.v]();const main=NAV.some(x=>x[0]===S.v);
+$('#nv').innerHTML=(main?`<nav><div>${NAV.map(([k,i,l])=>`<button class="${S.v===k?'on':''}" onclick="go('${k}')"><span>${i}</span>${l}</button>`).join('')}</div></nav>`:'')+((S.v==='home'||S.v==='list')?`<button class="fab" onclick="openF()" aria-label="Nuovo rifornimento"><b>+</b> Nuovo rifornimento</button>`:'');
+if(S.v==='form')pv()}
+const go=v=>{S.v=v;R();window.scrollTo(0,0)};
+function toast(m){const t=$('#ts');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',2000)}
+function ask(m,fn){PEND=fn;$('#md').innerHTML=`<div class="mb"><p>${m}</p><div class="br"><button class="bt" onclick="ok(0)">Annulla</button><button class="bt dg" onclick="ok(1)">Conferma</button></div></div>`;$('#md').style.display='flex'}
+function ok(y){$('#md').style.display='none';if(y&&PEND)PEND()}
+R();
+</script></body></html>
